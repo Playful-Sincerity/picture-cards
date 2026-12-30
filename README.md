@@ -6,16 +6,16 @@ One Python file. No dependencies, and it sends nothing anywhere.
 
 <table>
 <tr>
-<td><img src="images/before-after.svg" alt="A tired page of text on the left. On the right, a happy sun saying: It was a typo."></td>
-<td><img src="images/bug.svg" alt="A ladybug holding a steaming mug. Found the bug. Lovely fellow, actually. He's been living in the date picker since March."></td>
+<td width="50%"><img width="420" src="images/before-after.svg" alt="A tired page of text on the left. On the right, a happy sun saying: It was a typo."></td>
+<td width="50%"><img width="420" src="images/bug.svg" alt="A ladybug holding a steaming mug. Found the bug. Lovely fellow, actually. He's been living in the date picker since March."></td>
 </tr>
 <tr>
-<td><img src="images/octopus.svg" alt="An octopus holding up six green ticks. 6 of 8 pass. The other two are holding each other. Give them a minute."></td>
-<td><img src="images/die.svg" alt="A sad die walking away with a suitcase. No dice, then. He gave two weeks' notice. We rolled him for it."></td>
+<td width="50%"><img width="420" src="images/octopus.svg" alt="An octopus holding up six green ticks. 6 of 8 pass. The other two are holding each other. Give them a minute."></td>
+<td width="50%"><img width="420" src="images/die.svg" alt="A sad die walking away with a suitcase. No dice, then. He gave two weeks' notice. We rolled him for it."></td>
 </tr>
 <tr>
-<td><img src="images/peas.svg" alt="Four peas in a pod. Peas: updated. The third one is the sincere one."></td>
-<td><img src="images/quiet.svg" alt="A single candle in the dark. That sounds hard. No joke in this one. I'm here."></td>
+<td width="50%"><img width="420" src="images/peas.svg" alt="Four peas in a pod. Peas: updated. The third one is the sincere one."></td>
+<td width="50%"><img width="420" src="images/quiet.svg" alt="A single candle in the dark. That sounds hard. No joke in this one. I'm here."></td>
 </tr>
 </table>
 
