@@ -118,6 +118,8 @@ def spoken(how, words_kept, colors, fallback):
         "Make it however you like, and let it show your mood right now, honestly: delighted, curious, sheepish, tired, "
         "tender, stuck. A picture, pure lettering, a scene, a diagram, "
         "a joke, words over, under or inside the art: any layout, and a different one from last time. "
+        "Let the picture do most of the talking: they should get the main idea before reading a sentence. Use the whole "
+        "canvas, let things move when it helps, and don't settle into the style of your earlier cards. "
         "Draw it with HTML and inline SVG, with a <title> inside any <svg role=\"img\">. "
         f"It must read in light and dark, so use these colors: {colors} "
         "Let the type sound like a voice: big and bold for the word you'd lean on, italic for a wry or tender one, "
