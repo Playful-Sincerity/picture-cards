@@ -1,25 +1,47 @@
 <p align="center"><img src="images/hero.svg" alt="Three cheerful robots named Claude Code, Codex and Antigravity, drawing. Antigravity has let go of its crayon, and it floats." width="100%"></p>
 
-Your coding agent does its work and thinking as usual. Then, instead of a wall of text, it hands you one small picture with the answer in it.
+**This is how your coding agent talks to you, right in the chat.** You type to it like you always do. It does its work and thinking as usual. Then, instead of a wall of text, its reply is a picture with the answer in it.
+
+<p align="center"><img src="images/chat.png" width="640" alt="A chat window. You ask: did you find the bug in the date picker? Your agent looked through the code, fixed it, then replied with a drawing of a ladybug holding a steaming mug: Found the bug. Lovely fellow, actually. He's been living in the date picker since March."></p>
+
+There's no separate app and nothing to open. The drawing *is* the message, and you just answer it.
 
 One Python file. No dependencies, and it sends nothing anywhere.
 
+## What it says to you
+
+Sometimes it's a joke. Sometimes it's a diagram of something hard, a screen you're designing together, or just a candle.
+
 <table>
 <tr>
-<td width="50%"><img width="420" src="images/before-after.svg" alt="A tired page of text on the left. On the right, a happy sun saying: It was a typo."></td>
-<td width="50%"><img width="420" src="images/bug.svg" alt="A ladybug holding a steaming mug. Found the bug. Lovely fellow, actually. He's been living in the date picker since March."></td>
+<td width="50%"><img width="420" src="images/loop-or-screw.png" alt="Two faces look at a flat loop from opposite sides. One says clockwise, the other says no, anti. Then they look at a screw shape from both ends and agree it is right-handed. Awkward silence."></td>
+<td width="50%"><img width="420" src="images/octopus.svg" alt="An octopus holding up six green ticks. 6 of 8 pass. The other two are holding each other. Give them a minute."></td>
 </tr>
 <tr>
-<td width="50%"><img width="420" src="images/octopus.svg" alt="An octopus holding up six green ticks. 6 of 8 pass. The other two are holding each other. Give them a minute."></td>
+<td width="50%"><img width="420" src="images/ask-to-share.png" alt="Screens for taking turns to share a screen on a call. Sam asks, Maya answers from another app, and Sam gets 30 seconds to start."></td>
+<td width="50%"><img width="420" src="images/twist-in-time.png" alt="A ring of places stacked up through time. The tallest stack traces a spiral, one lap one way or one lap the other. In a single frozen moment there is no way to tell which."></td>
+</tr>
+<tr>
 <td width="50%"><img width="420" src="images/die.svg" alt="A sad die walking away with a suitcase. No dice, then. He gave two weeks' notice. We rolled him for it."></td>
+<td width="50%"><img width="420" src="images/twist-around-a-torus.png" alt="A torus with eight lines leaving it, each covered in small slanted marks. The same eight twists are close together on the near circle and spread out on the far one."></td>
+</tr>
+<tr>
+<td width="50%"><img width="420" src="images/charge-in-whole-turns.png" alt="Three rings of different sizes, each counting one turn. Below, a grid adds up thirds for two up quarks and a down quark, and every axis comes to one third."></td>
+<td width="50%"><img width="420" src="images/haircut-or-corset.png" alt="Haircut, or corset? A video picture can have its sides cut off, and the face stays the same, or be squeezed. The squeezed face says: I had plans for those cheeks."></td>
 </tr>
 <tr>
 <td width="50%"><img width="420" src="images/peas.svg" alt="Four peas in a pod. Peas: updated. The third one is the sincere one."></td>
+<td width="50%"><img width="420" src="images/doors-open.png" alt="A clock points to a circle of smiling faces with one empty seat marked you. Done! It starts, they can go in. Your seat's saved."></td>
+</tr>
+<tr>
+<td width="50%"><img width="420" src="images/before-after.svg" alt="A tired page of text on the left. On the right, a happy sun saying: It was a typo."></td>
 <td width="50%"><img width="420" src="images/quiet.svg" alt="A single candle in the dark. That sounds hard. No joke in this one. I'm here."></td>
 </tr>
 </table>
 
-Those are drawn for this page to show the range. This one is real. We asked Codex why cats knock things off tables, and it answered:
+**The physics and app drawings are real replies** from our own chats, cropped to the drawing. The physics is ideas we're playing with, not settled science. The app is one for meeting in circles on video. The chat window and the others were drawn for this page.
+
+Here's a real one from Codex too. We asked why cats knock things off tables, and it answered:
 
 <p align="center"><img src="images/codex-cat.png" width="520" alt="An orange cat swats a pen off a table while someone offstage yells BEANS! First the pen moves. Then you do. Cats explore with their paws. A rolling pen can trigger the urge to chase, just like a mouse. If you come running, your attention can reward the swat, too."></p>
 
