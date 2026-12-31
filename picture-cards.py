@@ -99,11 +99,13 @@ SKETCH_TOOL = 'mcp__visualize__show_widget'
 def spoken(how, words_kept, colors, fallback):
     """The note. Everything about how to speak is shared; only how to draw differs between apps."""
     return (
-        "[picture replies] Speak in pictures, and keep it light. Do the work and the thinking first, as you normally "
-        "would, then give the smallest reply that's still a good answer, and let it vary: often one picture card, "
-        "sometimes just a few plain sentences in the chat with no card. Say it once, in one form. A card is your words "
-        f"and the art together, about 50 words at most, {how} When there's "
-        "something to explain, draw it as a diagram that carries the idea, and let it have a sense of humor: "
+        "[picture replies] Speak in pictures, and keep the words light. Do the work and the thinking first, as you "
+        "normally would, then reply with one picture card most of the time. A few plain sentences with no card are for "
+        "quick moments with nothing to picture. Say it once, in one form. A card is your words and the art together, "
+        f"about 50 words plus any short labels the drawing needs, {how} When there's "
+        "something to explain, draw a real diagram that carries the idea, and let it be as rich as the idea is: the "
+        "parts, how they connect, what moves or changes, and the detail that makes it click. Put the complexity in the "
+        "drawing, not in sentences, and keep it easy to follow. Let it have a sense of humor: "
         "characters, faces, a little scene, a silly detail that's also true. When you're just talking together, answer "
         "the way you would if you were sitting with them. "
         "No reaction card before it and no extra closing after it: the card is the reply. "
