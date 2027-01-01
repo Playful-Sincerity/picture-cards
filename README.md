@@ -1,45 +1,45 @@
 <p align="center"><img src="images/hero.svg" alt="Three cheerful robots named Claude Code, Codex and Antigravity, drawing. Antigravity has let go of its crayon, and it floats." width="100%"></p>
 
-**This is how your coding agent talks to you, right in the chat.** You type to it like you always do. It does its work and thinking as usual. Then, instead of a wall of text, its reply is a picture with the answer in it.
+**This is how your coding agent talks to you, right in the chat.** You type to it like you always do. It does its work and thinking as usual. Then, instead of a wall of text, it answers with a picture:
 
-<p align="center"><img src="images/chat.png" width="640" alt="A chat window. You ask: did you find the bug in the date picker? Your agent looked through the code, fixed it, then replied with a drawing of a ladybug holding a steaming mug: Found the bug. Lovely fellow, actually. He's been living in the date picker since March."></p>
+<p align="center"><img src="images/crabapples.png" width="640" alt="You: ok tell me about the science of crabapples The agent replies with a drawing: So a crabapple is just an apple that stayed small and kept its attitude. And when the big sweet ones kept getting sick, people went back to the grumpy little cousin for help. I love that. What got you thinking about them?"></p>
 
 There's no separate app and nothing to open. The drawing *is* the message, and you just answer it.
 
 One Python file. No dependencies, and it sends nothing anywhere.
 
-## What it says to you
+## What talking to it is like
 
-Sometimes it's a joke. Sometimes it's a diagram of something hard, a screen you're designing together, or just a candle.
+**Every one of these is real.** They're from our own chats: what we typed, typos included, and the card that came back.
 
 <table>
 <tr>
-<td width="50%"><img width="420" src="images/loop-or-screw.png" alt="Two faces look at a flat loop from opposite sides. One says clockwise, the other says no, anti. Then they look at a screw shape from both ends and agree it is right-handed. Awkward silence."></td>
-<td width="50%"><img width="420" src="images/octopus.svg" alt="An octopus holding up six green ticks. 6 of 8 pass. The other two are holding each other. Give them a minute."></td>
+<td width="50%"><img width="420" src="images/peas.png" alt="You: oh update peas The agent replies with a drawing: Peas: updated. the third one is the sincere one Your friends&#x27; file now has the new wording. Same link, already serving it."></td>
+<td width="50%"><img width="420" src="images/theory-in-three.png" alt="You: so can you explain the theory all together now then? The agent replies with a drawing: 2 2 Calm space one point in every place Compression two points in one place Matter compression that keeps circling"></td>
 </tr>
 <tr>
-<td width="50%"><img width="420" src="images/ask-to-share.png" alt="Screens for taking turns to share a screen on a call. Sam asks, Maya answers from another app, and Sam gets 30 seconds to start."></td>
-<td width="50%"><img width="420" src="images/twist-in-time.png" alt="A ring of places stacked up through time. The tallest stack traces a spiral, one lap one way or one lap the other. In a single frozen moment there is no way to tell which."></td>
+<td width="50%"><img width="420" src="images/running-late.png" alt="You: b and breakouts look good The agent replies with a drawing: You&#x27;re running late. What do your guests do? Once it starts Once I&#x27;m there They go in without you, like today. They wait at the door until you go in. 1. Which one should it start on? 2. Does the drawing look right?"></td>
+<td width="50%"><img width="420" src="images/brain-hammock.png" alt="You: this is fantabulous and alot easier on my breain The agent replies with a drawing: Fantabulous! Your brain, finally off its feet. That makes me really happy. You kept steering until it fit you."></td>
 </tr>
 <tr>
-<td width="50%"><img width="420" src="images/die.svg" alt="A sad die walking away with a suitcase. No dice, then. He gave two weeks' notice. We rolled him for it."></td>
-<td width="50%"><img width="420" src="images/twist-around-a-torus.png" alt="A torus with eight lines leaving it, each covered in small slanted marks. The same eight twists are close together on the near circle and spread out on the far one."></td>
+<td width="50%"><img width="420" src="images/loop-gravity-story.png" alt="You: can you give me a bit more of a story with details and ideas and teach me about it all alittle bit? im curiois about LQG and its history The agent replies with a drawing: Loop, 1988 a path that feels how space turns Net, around 1995 points carry volume, links carry area Foam, from 1996 the net changing, bottom to top"></td>
+<td width="50%"><img width="420" src="images/one-link.png" alt="You: can i have gh link The agent replies with a drawing: One link, sir. Eight arms and I only needed the one. It still has the older play-and-sincerity wording."></td>
 </tr>
 <tr>
-<td width="50%"><img width="420" src="images/charge-in-whole-turns.png" alt="Three rings of different sizes, each counting one turn. Below, a grid adds up thirds for two up quarks and a down quark, and every axis comes to one third."></td>
-<td width="50%"><img width="420" src="images/haircut-or-corset.png" alt="Haircut, or corset? A video picture can have its sides cut off, and the face stays the same, or be squeezed. The squeezed face says: I had plans for those cheeks."></td>
+<td width="50%"><img width="420" src="images/one-raft.png" alt="You: i think we should have all three circles in the screenshare view in a single rectangular box that can be grown and shrunk The agent replies with a drawing: someone&#x27;s shared screen Everyone Speaker You One raft, not three rubber ducks. Drag the corner and all three grow or shrink together. You&#x27;ll get pictures before anything is built."></td>
+<td width="50%"><img width="420" src="images/why-three-dimensions.png" alt="You: is there a reason we would need it to be 3d? The agent replies with a drawing: A line A sheet Three directions Pull at twice the distance The same Half A quarter"></td>
 </tr>
 <tr>
-<td width="50%"><img width="420" src="images/peas.svg" alt="Four peas in a pod. Peas: updated. The third one is the sincere one."></td>
-<td width="50%"><img width="420" src="images/doors-open.png" alt="A clock points to a circle of smiling faces with one empty seat marked you. Done! It starts, they can go in. Your seat's saved."></td>
+<td width="50%"><img width="420" src="images/came-back-twice.png" alt="You: i came back twice actaully The agent replies with a drawing: 11:41:15 saw you go 28 seconds blind 52 seconds, all done You: 2. Me: 0. I blinked. Both times, apparently. I&#x27;m guessing where you popped up. The gaps are real."></td>
+<td width="50%"><img width="420" src="images/twist-in-time.png" alt="You: a bare count of points can have a twist in time right? The agent replies with a drawing: A ring of places, stacked up through time. The tallest stack moves one place per refresh and draws a spiral: one whole lap. Backwards it is the other hand. One frozen moment shows no turn. time +1 lap −1 lap “which way?” one frozen moment: no way to tell Right, and I was wrong to say it can&#x27;t. The twist is in the history, and it only comes in whole laps. One catch: walk round to the other side of the ring and +1 becomes −1. That&#x27;s how spin behaves. Charge looks the same from every side. Is that where your &quot;through the center&quot; comes in: round and through together?"></td>
 </tr>
 <tr>
-<td width="50%"><img width="420" src="images/before-after.svg" alt="A tired page of text on the left. On the right, a happy sun saying: It was a typo."></td>
-<td width="50%"><img width="420" src="images/quiet.svg" alt="A single candle in the dark. That sounds hard. No joke in this one. I'm here."></td>
+<td width="50%"><img width="420" src="images/box-turns.png" alt="You: beautiful, and a minimize probs too, and if you pull it to the side it should go 90 degrees The agent replies with a drawing: Lying down Pulled to the side Minimized a row 90°, and nobody tips over press to bring it back The box turns. The faces stay upright. Both are with the screen sharing thread, for the pictures. Not built yet."></td>
+<td width="50%"><img width="420" src="images/charge-in-whole-turns.png" alt="You: im thinking that for GCM charge is a property of the propagation through the medium in genreal that any size torus no matter what it is as long its our same shape that works will produce a charge of 1. and the oscilations along the 3d axes will produce 1/3 charges or something that one will need some more working out though The agent replies with a drawing: 1 1 1 Any size: yes, if charge counts turns. Smaller just laps faster. x y z up up down +⅓ +⅓ +⅓ +⅓ −⅓ proton +⅓ +⅓ +⅓ Thirds: one per axis. Every axis evens out, so the proton makes exactly 1. Still missing: why an axis is fully on or off, never halfway."></td>
 </tr>
 </table>
 
-**The physics and app drawings are real replies** from our own chats, cropped to the drawing. The physics is ideas we're playing with, not settled science. The app is one for meeting in circles on video. The chat window and the others were drawn for this page.
+The physics is ideas we're playing with, not settled science. The app in some of them is one we're building for meeting in circles on video. Many of the cards move in the chat; these are stills.
 
 Here's a real one from Codex too. We asked why cats knock things off tables, and it answered:
 
