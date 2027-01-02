@@ -53,6 +53,8 @@ Start a message with a backtick and a number. `` `1 why is the sky blue? `` gets
 
 It lasts for that one message. Send a number by itself to get the last answer again at that length. With no number, your agent decides.
 
+**Just want a picture?** Start with `` `g ``, for graphic. Add a number for how detailed it is: `` `g1 `` is a quick sketch, `` `g9 `` is big, full of moving parts, and has things to press. You still get pictures most of the time without it; this makes sure.
+
 ## Tests you can see
 
 When your agent runs tests, it's asked to draw each one happening, next to how it would look if it failed, so you can tell whether it's checking the right thing. Anything it draws in 3D should turn when you drag it and zoom when you pinch.

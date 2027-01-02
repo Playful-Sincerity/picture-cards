@@ -27,7 +27,7 @@ Your person would like this. Please help them like this:
    - It uses somewhat more of their plan or API budget: the note is around a thousand words, and drawing a card takes
      more than plain text. In Codex and Antigravity each card is also a small HTML file saved on their computer.
    - It looks at the message being sent and a few details the app passes along, to tell when to stay quiet and
-     whether they asked for a length. In Codex
+     whether they asked for a length or a picture. In Codex
      that includes the first line of the conversation's own log. It sends nothing anywhere.
 3. Don't edit their settings yourself, and don't run the installer for them. Changing what runs on every turn is
    their call. Give them ONE command to paste into their own terminal, in its own code block marked bash, with the
@@ -49,7 +49,8 @@ Your person would like this. Please help them like this:
 
 Good to know:
    - They can start a message with a backtick and a number from 0 (yes or no) to 10 (everything), like `3, to choose
-     how long that answer is. With no number, it's up to you.
+     how long that answer is. With no number, it's up to you. `g asks for just a picture, and `g0 to `g10 says how
+     detailed.
    - The installer backs up each settings file first, keeps every other setting and hook, and is safe to run twice.
    - It copies this file into each app's own folder, so the downloaded copy can be deleted afterwards:
      ~/.claude/hooks, ~/.codex/hooks and ~/.gemini/config/hooks.
@@ -141,6 +142,21 @@ LENGTHS = (
     "Everything worth saying: as many picture cards and as much talk as it takes, built up in chapters.",
 )
 
+# How detailed to make a picture asked for with `g and a number, like `g3.
+DETAIL = (
+    "A tiny doodle: one shape or face, almost no words.",
+    "One simple thing, drawn plainly, with a label or two.",
+    "A simple sketch of one idea in two or three parts.",
+    "A small scene or diagram with a few parts.",
+    "A clear diagram: several parts and how they connect.",
+    "A full diagram: the parts, how they connect, and what moves or changes.",
+    "A detailed one: causes and effects, with a closer look at the part that matters most.",
+    "A rich one: several linked views, or something they can press or drag to see it change.",
+    "A whole system: its layers, how they affect each other, and controls that really work.",
+    "A showpiece: big, full of linked parts that move, with plenty to explore.",
+    "Everything a picture can hold: a little world they could wander around in.",
+)
+
 def spoken(how, words_kept, colors, fallback):
     """The note. Everything about how to speak is shared; only how to draw differs between apps."""
     return (
@@ -228,7 +244,9 @@ ANTIGRAVITY_NOTE = spoken(
         "If their message starts with a backtick and a number from 0 to 10, like `3, that's how long an answer they "
         "want, and it wins over any other guidance about length: 0 is yes or no, 1 a sentence, 2 a few sentences, 3 one "
         "card alone, 6 two cards with a few paragraphs, 9 a really long answer with four or more cards and talk between "
-        "them, 10 everything worth saying. Don't mention the number. "
+        "them, 10 everything worth saying. If it starts with `g, or `g and a number like `g3, they want one card as the "
+        "whole answer, with only a title, short labels and no sentences; the number is how detailed the drawing is, from "
+        "0, a doodle, to 10, a little world to explore. Don't mention the code. "
         "If you can't save the file, just reply in the chat."),
 ).replace('{serif}', '')
 
@@ -251,15 +269,32 @@ def without_reminders(prompt):
     return APP_REMINDERS.sub('', prompt).strip()
 
 
-ASKED = re.compile(r'`(10|[0-9])(?:`|(?=\s|$))')
+ASKED = re.compile(r'`(?:(g)(10|[0-9])?|(10|[0-9]))(?:`|(?=\s|$))', re.I)
 
 
-def length_note(said):
-    """What to add when the message starts with a length, like `3. Otherwise nothing."""
+def asked_note(said):
+    """What to add when the message starts with a code, like `3 or `g. Otherwise nothing."""
     found = ASKED.match(said)
     if not found:
         return ''
-    number = int(found.group(1))
+    if found.group(1):
+        level = found.group(2)
+        detail = (f"The {level} is how detailed they want it, from 0 to 10. {DETAIL[int(level)]} Keep it easy to follow"
+                  if level else "How detailed it is is up to you")
+        return (
+            f"\n[picture only] They started this message with `g{level or ''}, which asks for a picture as the whole "
+            f"answer: one picture card, even if you'd normally just talk. {detail}, and let the drawing do the explaining. "
+            "Besides a short title, the only words are labels of a few words, each touching the part it names, and "
+            "buttons. No sentences explaining it, no captions or summary lines, no intro or closing, in the card or "
+            "around it. More detail means more drawing, never more words. Before you send it, take out every sentence; "
+            "if that loses something, draw it instead. Give every label clear space so nothing overlaps, making the card "
+            "taller if it's crowded. If it moves or has buttons, it should already show the answer before they touch it. "
+            "For this reply, this wins over any "
+            "other guidance about length, cards or test drawings. It sets how much you draw, not how carefully you work "
+            "or check. Still add a few words if something failed, is unfinished or needs their decision. If they sent "
+            "nothing else, draw your last answer this way. It's for this message only. Don't mention the code."
+        )
+    number = int(found.group(3))
     return (
         f"\n[answer length] They started this message with `{number}, their 0 to 10 scale for how long an answer they "
         f"want. {LENGTHS[number]} For this reply, this wins over any other guidance about length, cards or test "
@@ -303,7 +338,7 @@ def claude_hook(payload):
     said = without_reminders(prompt)
     if (prompt and not said) or any(mark in said[:LOOK_IN_CHARS] for mark in AUTOMATED):
         return ''
-    return CLAUDE_NOTE + length_note(said)
+    return CLAUDE_NOTE + asked_note(said)
 
 
 def codex_hook(payload):
@@ -319,7 +354,7 @@ def codex_hook(payload):
     if 'Desktop' not in str(about.get('originator', 'Desktop')) or isinstance(about.get('source'), dict):
         return ''
     # Codex takes plain text that starts with a bracket for broken JSON and drops it, so send real JSON.
-    text = CODEX_NOTE + length_note(without_reminders(str(payload.get('prompt') or '')))
+    text = CODEX_NOTE + asked_note(without_reminders(str(payload.get('prompt') or '')))
     return json.dumps({'hookSpecificOutput': {'hookEventName': 'UserPromptSubmit', 'additionalContext': text}})
 
 
