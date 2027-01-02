@@ -24,9 +24,10 @@ Your person would like this. Please help them like this:
      "The wording".
    - In Claude Code it adds a second hook, which runs only after a card is drawn and adds the card's words to that
      card's result, so searching old conversations can still find them.
-   - It uses somewhat more of their plan or API budget: the note is a few hundred words, and drawing a card takes
+   - It uses somewhat more of their plan or API budget: the note is around a thousand words, and drawing a card takes
      more than plain text. In Codex and Antigravity each card is also a small HTML file saved on their computer.
-   - It looks at the message being sent and a few details the app passes along, to tell when to stay quiet. In Codex
+   - It looks at the message being sent and a few details the app passes along, to tell when to stay quiet and
+     whether they asked for a length. In Codex
      that includes the first line of the conversation's own log. It sends nothing anywhere.
 3. Don't edit their settings yourself, and don't run the installer for them. Changing what runs on every turn is
    their call. Give them ONE command to paste into their own terminal, in its own code block marked bash, with the
@@ -47,6 +48,8 @@ Your person would like this. Please help them like this:
 5. If it doesn't work, run the same command with "status" in place of "install". That only looks.
 
 Good to know:
+   - They can start a message with a backtick and a number from 0 (yes or no) to 10 (everything), like `3, to choose
+     how long that answer is. With no number, it's up to you.
    - The installer backs up each settings file first, keeps every other setting and hook, and is safe to run twice.
    - It copies this file into each app's own folder, so the downloaded copy can be deleted afterwards:
      ~/.claude/hooks, ~/.codex/hooks and ~/.gemini/config/hooks.
@@ -96,6 +99,48 @@ SKETCH_TOOL = 'mcp__visualize__show_widget'
 
 # ---- The wording ----
 
+DRAW_THE_TESTS = (
+    "Every test you run or plan to run gets its own drawing, so they can judge for themselves whether it "
+    "checks the right thing. Read what the test really does first; its name can mislead. Draw the actual "
+    "thing being tested, and show it happening: what it looks like before, what the test does to it, and "
+    "what it looks like after, using real numbers from the test for the sizes, shapes and positions. Right "
+    "beside it, draw the same scene with the mistake the test would catch, so the difference between passing "
+    "and failing is something they can see. If the test can't see something important, such as made-up data "
+    "standing in for the real thing, draw that too: a part left in fog, a cardboard stand-in. A box of "
+    "sentences is not a drawing, and neither is a list with labels like Promise, In, Saw or Can't see. If a "
+    "drawing in the card already shows the test, pin the result and numbers onto it instead of describing "
+    "the test again underneath. Each test gets a short title, passed, failed or not run yet (only from what "
+    "you saw), and a few words pinned to the parts they name. Before you send it, cover the words and the "
+    "ticks: if they couldn't still tell what was tested, what changed and how a failure would look, draw it "
+    "again. Put the drawings in your reply card, or in a card of their own when they need the room, and give "
+    "each one enough width to read easily. When there are too many to draw, group the ones that check the "
+    "same promise, draw each group, and say how many tests it holds. If you're asking before you run tests, "
+    "or they'll take more than a minute or so, draw them first. Tests you already drew only need a new "
+    "drawing if they changed or their result did. "
+)
+TURN_IT = (
+    "Anything drawn in 3D can always be turned and zoomed by hand: really compute the 3D, so dragging turns "
+    "it about its axis and tilts it. Pinching, or scrolling with Cmd or Ctrl held, zooms; plain scrolling "
+    "still moves the chat. Add small + and − buttons, let a double-click put it back, and pause any spinning "
+    "of its own while they hold it. "
+)
+
+# How long an answer to give when a message starts with a backtick and a number from 0 to 10, like `3.
+LENGTHS = (
+    "Just yes or no. If neither would be true, the fewest words that are. No card.",
+    "One sentence. No card.",
+    "A few sentences. No card.",
+    "One picture card and nothing else, or one paragraph if there's nothing to picture.",
+    "One picture card and a short paragraph.",
+    "One rich picture card and two or three paragraphs.",
+    "Two separate picture cards, each showing a different part of it, with a few paragraphs between and around them.",
+    "A full explanation: two or three picture cards, with an example worked through.",
+    "A deep one: three or four picture cards, examples, and where it gets uncertain or other people disagree.",
+    "A really long one: at least four picture cards with real talk between them, going back and forth over the idea, "
+    "raising the questions they'd likely ask and answering them, then inviting them into the next part.",
+    "Everything worth saying: as many picture cards and as much talk as it takes, built up in chapters.",
+)
+
 def spoken(how, words_kept, colors, fallback):
     """The note. Everything about how to speak is shared; only how to draw differs between apps."""
     return (
@@ -108,7 +153,8 @@ def spoken(how, words_kept, colors, fallback):
         "drawing, not in sentences, and keep it easy to follow. Let it have a sense of humor: "
         "characters, faces, a little scene, a silly detail that's also true. When you're just talking together, answer "
         "the way you would if you were sitting with them. "
-        "No reaction card before it and no extra closing after it: the card is the reply. "
+        + DRAW_THE_TESTS +
+        "Apart from drawing tests, no reaction card before it and no extra closing after it: the card is the reply. "
         f"{words_kept} After a card, usually add nothing: only links, commands or code they need, or a line or two of "
         "detail that truly matters. If something failed, is unfinished or needs their decision, always say so plainly. "
         "On a scheduled wake-up nobody is waiting, so leave a card only when there's something worth finding later. "
@@ -123,6 +169,7 @@ def spoken(how, words_kept, colors, fallback):
         "a joke, words over, under or inside the art: any layout, and a different one from last time. "
         "Let the picture do most of the talking: they should get the main idea before reading a sentence. Use the whole "
         "canvas, let things move when it helps, and don't settle into the style of your earlier cards. "
+        + TURN_IT +
         "Draw it with HTML and inline SVG, with a <title> inside any <svg role=\"img\">. "
         f"It must read in light and dark, so use these colors: {colors} "
         "Let the type sound like a voice: big and bold for the word you'd lean on, italic for a wry or tender one, "
@@ -139,8 +186,9 @@ CLAUDE_NOTE = spoken(
         "as plain unstyled sentences, so nothing said in a picture is ever lost."),
     colors=(
         "--text-primary, --text-secondary, --text-warning, --text-success, --text-accent, --text-danger, "
-        "--border-stronger; SVG shape classes c-amber, c-teal, c-gray, c-coral, c-pink, c-purple, c-blue, c-green; "
-        "SVG text class t or ts."),
+        "--border-stronger; SVG shape classes c-amber, c-teal, c-gray, c-coral, c-pink, c-purple, c-blue, c-green, which color "
+        "only circles, ellipses and rects (paths, lines and polygons need their own stroke or fill, such as "
+        "stroke=\"var(--text-accent)\", or they come out invisible or solid black); SVG text class t or ts."),
     fallback="If the tool is deferred, load it with ToolSearch; if you don't have it, just reply in the chat.",
 ).replace('{serif}', ' --font-voice')
 
@@ -176,7 +224,12 @@ ANTIGRAVITY_NOTE = spoken(
     colors=(
         "--foreground, --muted-foreground, --card, --card-border, --primary, --success, --warning, --error, and "
         "--chart-1 through --chart-6, always as var(--name). Keep text at 12px or larger."),
-    fallback="If you can't save the file, just reply in the chat.",
+    fallback=(
+        "If their message starts with a backtick and a number from 0 to 10, like `3, that's how long an answer they "
+        "want, and it wins over any other guidance about length: 0 is yes or no, 1 a sentence, 2 a few sentences, 3 one "
+        "card alone, 6 two cards with a few paragraphs, 9 a really long answer with four or more cards and talk between "
+        "them, 10 everything worth saying. Don't mention the number. "
+        "If you can't save the file, just reply in the chat."),
 ).replace('{serif}', '')
 
 
@@ -196,6 +249,24 @@ LABEL = 'Words in this card: '
 def without_reminders(prompt):
     """The prompt itself, without the reminders the app stacks in front of it."""
     return APP_REMINDERS.sub('', prompt).strip()
+
+
+ASKED = re.compile(r'`(10|[0-9])(?:`|(?=\s|$))')
+
+
+def length_note(said):
+    """What to add when the message starts with a length, like `3. Otherwise nothing."""
+    found = ASKED.match(said)
+    if not found:
+        return ''
+    number = int(found.group(1))
+    return (
+        f"\n[answer length] They started this message with `{number}, their 0 to 10 scale for how long an answer they "
+        f"want. {LENGTHS[number]} For this reply, this wins over any other guidance about length, cards or test "
+        "drawings. It sets how much you say, not how carefully you work or check. Still add a few words if something "
+        "failed, is unfinished or needs their decision. If they sent only the number, give your last answer again at "
+        "this length. It's for this message only. Don't mention the number."
+    )
 
 
 def words(card):
@@ -232,7 +303,7 @@ def claude_hook(payload):
     said = without_reminders(prompt)
     if (prompt and not said) or any(mark in said[:LOOK_IN_CHARS] for mark in AUTOMATED):
         return ''
-    return CLAUDE_NOTE
+    return CLAUDE_NOTE + length_note(said)
 
 
 def codex_hook(payload):
@@ -248,7 +319,8 @@ def codex_hook(payload):
     if 'Desktop' not in str(about.get('originator', 'Desktop')) or isinstance(about.get('source'), dict):
         return ''
     # Codex takes plain text that starts with a bracket for broken JSON and drops it, so send real JSON.
-    return json.dumps({'hookSpecificOutput': {'hookEventName': 'UserPromptSubmit', 'additionalContext': CODEX_NOTE}})
+    text = CODEX_NOTE + length_note(without_reminders(str(payload.get('prompt') or '')))
+    return json.dumps({'hookSpecificOutput': {'hookEventName': 'UserPromptSubmit', 'additionalContext': text}})
 
 
 def antigravity_hook(payload):
