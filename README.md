@@ -45,6 +45,18 @@ Here's a real one from Codex too. We asked why cats knock things off tables, and
 
 <p align="center"><img src="images/codex-cat.png" width="520" alt="An orange cat swats a pen off a table while someone offstage yells BEANS! First the pen moves. Then you do. Cats explore with their paws. A rolling pen can trigger the urge to chase, just like a mouse. If you come running, your attention can reward the swat, too."></p>
 
+## Say how much you want
+
+Start a message with a backtick and a number. `` `1 why is the sky blue? `` gets you one sentence. `` `9 `` gets you the whole evening.
+
+<p align="center"><img src="images/how-long.svg" width="680" alt="Answers growing from left to right: 0 is yes or no, 1 a sentence, 2 a few sentences, 3 one picture, 4 and 5 a picture with more words, 6 two pictures, 7 a full explanation, 8 a deep one, 9 a long talk with at least four pictures, 10 everything."></p>
+
+It lasts for that one message. Send a number by itself to get the last answer again at that length. With no number, your agent decides.
+
+## Tests you can see
+
+When your agent runs tests, it's asked to draw each one happening, next to how it would look if it failed, so you can tell whether it's checking the right thing. Anything it draws in 3D should turn when you drag it and zoom when you pinch.
+
 ## Get it
 
 **The easy way:** give [`picture-cards.py`](picture-cards.py) to your agent and say *"Help me install this."* The instructions for the agent are inside the file.
@@ -85,7 +97,7 @@ In a terminal it stays out of the way.
 
 ## What it costs
 
-A few hundred extra words of context with each message, plus the drawing, so it uses somewhat more of your plan. Replies take a little longer too, because someone has to hold the crayon.
+Around a thousand extra words of context with each message, plus the drawing, so it uses somewhat more of your plan. Replies take a little longer too, because someone has to hold the crayon.
 
 ## License
 
