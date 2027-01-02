@@ -84,15 +84,20 @@ class PictureCards(unittest.TestCase):
             self.assertEqual(said, {'hookSpecificOutput': {'hookEventName': 'UserPromptSubmit',
                                                            'additionalContext': cards.CODEX_NOTE}})
 
-    def test_a_number_at_the_start_sets_the_length(self):
+    def test_a_code_at_the_start_sets_the_length_or_asks_for_a_picture(self):
         self.run_file('install', 'claude', 'codex')
         self.assertEqual(len(cards.LENGTHS), 11)
         for app in ('claude', 'codex'):
             for number in (0, 3, 10):
                 said = self.fire(app, 'UserPromptSubmit', prompt=f'`{number} why is the sky blue?')
                 self.assertIn(cards.LENGTHS[number], said)
-            for plain in ('why?', '3 cards please', '`11 why', '`3d cards', '`npm test` failed', 'use `3 here'):
-                self.assertNotIn('[answer length]', self.fire(app, 'UserPromptSubmit', prompt=plain), plain)
+                picture = self.fire(app, 'UserPromptSubmit', prompt=f'`g{number} why is the sky blue?')
+                self.assertIn(cards.DETAIL[number], picture)
+                self.assertNotIn('[answer length]', picture)
+            self.assertIn('detailed it is is up to you', self.fire(app, 'UserPromptSubmit', prompt='`g why?'))
+            for plain in ('why?', '`git status', 'g3 why', '`g11 why', '3 cards please', '`11 why', '`3d cards', '`npm test` failed', 'use `3 here'):
+                said = self.fire(app, 'UserPromptSubmit', prompt=plain)
+                self.assertFalse('[answer length]' in said or '[picture only]' in said, plain)
 
     def test_codex_tag_is_the_exact_one_the_app_looks_for(self):
         self.assertIn(b'\xee\x88\x80visualize\xee\x88\x82{"path":"', cards.CODEX_NOTE.encode())
